@@ -196,7 +196,10 @@ export function CatalogSection({
 
         {/* Photographed Products Grid */}
         {filteredProductos.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            key={`${categoria}-${effectiveColeccion}`}
+            className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-page-enter"
+          >
             {filteredProductos.map((producto) => {
               const colLabel = coleccionNombre(producto.coleccion);
               const hasVariants =
@@ -204,7 +207,7 @@ export function CatalogSection({
               return (
                 <article
                   key={producto.id}
-                  className="bg-paper border border-hairline flex flex-col"
+                  className="bg-paper border border-hairline hover:-translate-y-0.5 hover:border-hairline-strong transition-all duration-300 flex flex-col"
                 >
                   <button
                     type="button"
@@ -217,7 +220,7 @@ export function CatalogSection({
                         src={producto.imagenes[0]}
                         alt={producto.nombre}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
                   </button>

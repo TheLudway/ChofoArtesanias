@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 const STEPS = [
   {
     number: "01",
@@ -41,20 +43,22 @@ export function HowToOrderSection() {
         </div>
 
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px sm:bg-hairline border-b sm:border border-hairline mt-0 sm:mt-8">
-          {STEPS.map((step) => (
+          {STEPS.map((step, idx) => (
             <li
               key={step.number}
               className="py-7 sm:p-6 bg-canvas sm:bg-paper flex flex-col"
             >
-              <span className="font-serif text-3xl text-chestnut leading-none mb-4 tabular-nums">
-                {step.number}
-              </span>
-              <h3 className="text-[22px] text-ink mb-2 leading-snug">
-                {step.title}
-              </h3>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                {step.body}
-              </p>
+              <Reveal delayMs={idx * 60}>
+                <span className="block font-serif text-3xl text-chestnut leading-none mb-4 tabular-nums">
+                  {step.number}
+                </span>
+                <h3 className="text-[22px] text-ink mb-2 leading-snug">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {step.body}
+                </p>
+              </Reveal>
             </li>
           ))}
         </ol>

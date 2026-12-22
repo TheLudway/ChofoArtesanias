@@ -54,16 +54,24 @@ export function FaqSection() {
                     {item.q}
                   </span>
                   <ChevronDownIcon
-                    className={`w-5 h-5 text-olive shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-olive shrink-0 transition-transform duration-300 ease-out ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="pb-5 pr-8 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
-                    {item.a}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pb-5 pr-8 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
+                      {item.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

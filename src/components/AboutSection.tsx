@@ -1,4 +1,5 @@
 import { LinkedInIcon } from "./Icons";
+import { Reveal } from "./Reveal";
 
 const TECNICAS = [
   {
@@ -23,14 +24,14 @@ export function AboutSection() {
     <section id="nosotras" className="border-b border-hairline bg-paper">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-end">
+          <Reveal className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-end">
             <figure className="col-span-7 border border-hairline bg-canvas p-2">
               <div className="aspect-[4/3] overflow-hidden bg-linen">
                 <img
                   src="/images/nosotras-juntas.webp"
                   alt="Elsa (mamá) y Sofía (hija), creadoras de ChofoArtesanías"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
                 />
               </div>
               <figcaption className="mt-2 px-1 text-xs text-ink-muted">
@@ -44,16 +45,16 @@ export function AboutSection() {
                   src="/images/sofia-tejiendo.webp"
                   alt="Sofía trabajando en una pieza artesanal"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
                 />
               </div>
               <figcaption className="mt-2 px-1 text-xs text-ink-muted">
                 Sofía tejiendo en el taller
               </figcaption>
             </figure>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
+          <Reveal delayMs={80} className="lg:col-span-6">
             <p className="text-xs uppercase tracking-[0.18em] text-olive mb-2">
               Conócenos · Nuestras manos
             </p>
@@ -129,7 +130,7 @@ export function AboutSection() {
                 ))}
               </dl>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

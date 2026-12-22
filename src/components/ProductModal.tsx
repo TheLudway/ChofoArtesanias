@@ -76,7 +76,7 @@ export function ProductModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/55"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/55 animate-scrim-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
@@ -84,7 +84,7 @@ export function ProductModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-paper border border-hairline-strong w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-paper border border-hairline-strong w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-modal-in">
         <div className="sticky top-0 z-10 bg-paper border-b border-hairline px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <span className="text-xs uppercase tracking-[0.16em] text-olive">
             {producto.tecnica}
@@ -105,9 +105,10 @@ export function ProductModal({
             <div className="aspect-[4/4.5] overflow-hidden bg-linen border border-hairline">
               {activeImage && (
                 <img
+                  key={activeImage}
                   src={activeImage}
                   alt={producto.nombre}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover animate-scrim-in"
                 />
               )}
             </div>

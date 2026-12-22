@@ -54,7 +54,7 @@ export function BolsaDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-ink/50"
+      className="fixed inset-0 z-50 flex justify-end bg-ink/50 animate-scrim-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bolsa-drawer-title"
@@ -62,7 +62,7 @@ export function BolsaDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="bg-paper border-l border-hairline-strong w-full max-w-md h-full flex flex-col">
+      <aside className="bg-paper border-l border-hairline-strong w-full max-w-md h-full flex flex-col animate-drawer-in">
         <div className="px-6 py-4 border-b border-hairline flex items-center justify-between gap-4">
           <div>
             <h2 id="bolsa-drawer-title" className="text-2xl text-ink">

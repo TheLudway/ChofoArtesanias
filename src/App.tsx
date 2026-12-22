@@ -221,7 +221,9 @@ function AppShell() {
         onOpenBolsa={() => setBolsaOpen(true)}
       />
 
-      <main className="flex-1">{renderPage()}</main>
+      <main key={pathname} className="flex-1 animate-page-enter">
+        {renderPage()}
+      </main>
 
       <Footer config={config} />
 
@@ -251,7 +253,7 @@ function AppShell() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-40 px-4 py-2.5 bg-ink text-paper text-sm border border-ink flex items-center gap-3"
+          className="fixed bottom-5 left-5 z-40 px-4 py-2.5 bg-ink text-paper text-sm border border-ink flex items-center gap-3 animate-toast-in"
         >
           <span>{toast}</span>
           <button

@@ -89,7 +89,8 @@ export function Header({ bolsaCount, onOpenBolsa }: HeaderProps) {
 
       {menuOpen && (
         <nav
-          className="lg:hidden border-t border-hairline bg-paper"
+          className="lg:hidden border-t border-hairline bg-paper animate-fade-up"
+          style={{ animationDuration: "200ms" }}
           aria-label="Navegación móvil"
         >
           <div className="max-w-6xl mx-auto px-5 py-4 flex flex-col divide-y divide-hairline">
