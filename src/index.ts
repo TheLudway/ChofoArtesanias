@@ -1,41 +1,41 @@
 import { serve } from "bun";
+import path from "node:path";
 import index from "./index.html";
+import { createApiRoutes, servePublicFile } from "./server/routes";
+
+const publicDir = path.join(process.cwd(), "public");
+const port = Number(process.env.PORT ?? 3000);
 
 const server = serve({
+  port,
   routes: {
+    ...createApiRoutes(),
+
+    "/catalogo.pdf": {
+      GET() {
+        return servePublicFile(
+          publicDir,
+          "catalogo.pdf",
+          "public, max-age=3600",
+        );
+      },
+    },
+
+    "/images/*": {
+      GET(req) {
+        const pathname = new URL(req.url).pathname;
+        return servePublicFile(publicDir, pathname.replace(/^\/+/, ""));
+      },
+    },
+
     // Serve index.html for all unmatched routes.
     "/*": index,
-
-    "/api/hello": {
-      GET() {
-        return Response.json({
-          message: "Hello, world!",
-          method: "GET",
-        });
-      },
-      PUT() {
-        return Response.json({
-          message: "Hello, world!",
-          method: "PUT",
-        });
-      },
-    },
-
-    "/api/hello/:name": (req) => {
-      const name = req.params.name;
-      return Response.json({
-        message: `Hello, ${name}!`,
-      });
-    },
   },
 
   development: process.env.NODE_ENV !== "production" && {
-    // Enable browser hot reloading in development
     hmr: true,
-
-    // Echo console logs from the browser to the server
     console: true,
   },
 });
 
-console.log(`🚀 Server running at ${server.url}`);
+console.log(`ChofoArtesanías server running at ${server.url}`);

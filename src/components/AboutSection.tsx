@@ -1,0 +1,111 @@
+const TECNICAS = [
+  {
+    nombre: "Croché",
+    detalle:
+      "Aretes, gorros en lana hipoalergénica y bufandas elaboradas punto por punto por encargo.",
+  },
+  {
+    nombre: "Miyuki",
+    detalle:
+      "Tejido minucioso en mostacillas calibradas disponible bajo pedido y en diseños personalizados.",
+  },
+  {
+    nombre: "Porcelanicrón",
+    detalle:
+      "Modelado a mano para detalles temáticos, figuras pequeñas y creaciones especiales.",
+  },
+];
+
+export function AboutSection() {
+  return (
+    <section id="nosotras" className="border-b border-hairline bg-paper">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-end">
+            <figure className="col-span-7 border border-hairline bg-canvas p-2">
+              <div className="aspect-[4/3] overflow-hidden bg-linen">
+                <img
+                  src="/images/nosotras-juntas.webp"
+                  alt="Elsa (mamá) y Sofía (hija), creadoras de ChofoArtesanías"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-2 px-1 text-xs text-ink-muted">
+                Elsa (mamá) y Sofía (hija)
+              </figcaption>
+            </figure>
+
+            <figure className="col-span-5 border border-hairline bg-canvas p-2">
+              <div className="aspect-[3/4] overflow-hidden bg-linen">
+                <img
+                  src="/images/sofia-tejiendo.webp"
+                  alt="Sofía trabajando en una pieza artesanal"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-2 px-1 text-xs text-ink-muted">
+                Sofía tejiendo en el taller
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="lg:col-span-6">
+            <p className="text-xs uppercase tracking-[0.18em] text-olive mb-2">
+              Conócenos · Nuestras manos
+            </p>
+            <h2 className="text-3xl sm:text-4xl text-ink mb-4">
+              Quiénes somos
+            </h2>
+            <p className="text-[15px] leading-relaxed text-ink-muted mb-3">
+              Somos un emprendimiento de mamá e hija que nació del amor por
+              crear y hacer realidad nuestras ideas. En ChofoArtesanías nos
+              inspira nuestro entorno, la naturaleza, las maravillas de nuestro
+              país y todas esas pequeñas cosas que despiertan nuestra
+              curiosidad.
+            </p>
+            <p className="text-[15px] leading-relaxed text-ink-muted mb-6">
+              Encontramos en cada detalle una oportunidad para imaginar,
+              experimentar y crear productos hechos a mano que transmitan
+              alegría, identidad y dedicación.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-hairline">
+              <div>
+                <h3 className="text-xl text-chestnut">Sofía</h3>
+                <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
+                  Hija · Fundadora y creadora artesanal
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xl text-chestnut">Elsa</h3>
+                <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
+                  Mamá · Co-fundadora y maestra tejedora
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="text-xs uppercase tracking-[0.16em] text-olive mb-3">
+                Nuestras técnicas principales
+              </p>
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {TECNICAS.map((tec) => (
+                  <div key={tec.nombre}>
+                    <dt className="font-serif text-lg text-ink font-semibold">
+                      {tec.nombre}
+                    </dt>
+                    <dd className="text-xs text-ink-muted leading-relaxed mt-0.5">
+                      {tec.detalle}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

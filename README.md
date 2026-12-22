@@ -1,29 +1,55 @@
-# bun-react-tailwind-template
+# ChofoArtesanías
 
-To install dependencies:
+Sitio web y catálogo artesanal de **ChofoArtesanías** (*Detalles que nacen del corazón*), emprendimiento de mamá e hija (**Elsa** y **Sofía**). Construido con Bun, React 19 y Tailwind CSS v4, con pedidos asistidos por WhatsApp, pagos por **Nequi** y **Bre-B**, y despliegue dockerizado.
+
+## Desarrollo local
 
 ```bash
 bun install
-```
-
-To start a development server:
-
-```bash
 bun dev
 ```
 
-To run for production:
+Abre `http://localhost:3000`.
+
+## Verificación y build
 
 ```bash
-bun start
+bun check        # Revisión de tipos
+bun test         # Pruebas unitarias y de rutas
+bun run build    # Genera dist/ para producción
+bun start        # Ejecuta el servidor de producción (src/prod-server.ts)
 ```
 
-To type check:
+## Variables de entorno
+
+Copia `.env.example` a `.env` si deseas personalizar la configuración:
+
+| Variable | Por defecto | Descripción |
+| --- | --- | --- |
+| `PORT` | `3000` | Puerto HTTP del servidor |
+| `WHATSAPP_NUMBER` | `573197386632` | Número principal para botones de pedido |
+| `WHATSAPP_SECONDARY_NUMBER` | `573124557099` | Número secundario en la sección de contacto |
+
+## Despliegue con Docker
 
 ```bash
-bun check
+docker compose up --build
 ```
 
-Run `bun fmt` to format the code.
+El contenedor expone `GET /health`, `GET /api/config` y `GET /api/catalog`, sirviendo además las imágenes optimizadas desde `public/images/` y el catálogo descargable en `/catalogo.pdf`.
 
-This project was created using `bun init` in bun v1.4.5. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Preparación de imágenes (`media/` → `public/`)
+
+Los archivos originales permanecen intactos en `media/` (ignorado por git). Para regenerar las imágenes optimizadas en `public/images/` y copiar el PDF catalogado:
+
+```bash
+python3 scripts/prepare-media.py
+```
+
+Requiere Python 3 con Pillow y `pdfimages` (poppler).
+
+## Documentación de dominio
+
+- `GLOSSARY.md` — Vocabulario canónico del dominio.
+- `docs/adr/0001-whatsapp-assisted-ordering.md` — Pedidos asistidos por WhatsApp.
+- `docs/adr/0002-static-catalog-behind-repository-boundary.md` — Frontera `CatalogRepository` y migración futura a un servicio auxiliar en Python.

@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-573197386632}"
+      WHATSAPP_SECONDARY_NUMBER: "${WHATSAPP_SECONDARY_NUMBER:-573124557099}"
+    restart: unless-stopped
+
+  # Future v2 extension (see docs/adr/0002-static-catalog-behind-repository-boundary.md):
+  # A Python backend helper service (e.g., FastAPI + SQLite/Postgres + admin panel
+  # or media optimization) can be added here and connected behind the /api/catalog seam.
