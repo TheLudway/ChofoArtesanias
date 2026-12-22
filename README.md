@@ -32,8 +32,18 @@ Copia `.env.example` a `.env` si deseas personalizar la configuración:
 
 ## Despliegue con Docker
 
+Por defecto, `docker-compose.yml` monta `src/` y `public/` como volúmenes y ejecuta `bun --hot`, así que los cambios se reflejan sin volver a construir la imagen:
+
 ```bash
-docker compose up --build
+docker compose up
+```
+
+Solo necesitas `--build` cuando cambies dependencias (`package.json` / `bun.lock`) o el `Dockerfile`.
+
+Para levantar la imagen optimizada de producción (`runner`):
+
+```bash
+docker compose --profile prod up --build
 ```
 
 El contenedor expone `GET /health`, `GET /api/config` y `GET /api/catalog`, sirviendo además las imágenes optimizadas desde `public/images/` y el catálogo descargable en `/catalogo.pdf`.

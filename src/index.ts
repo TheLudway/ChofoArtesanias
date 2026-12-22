@@ -7,6 +7,7 @@ const publicDir = path.join(process.cwd(), "public");
 const port = Number(process.env.PORT ?? 3000);
 
 const server = serve({
+  hostname: "0.0.0.0",
   port,
   routes: {
     ...createApiRoutes(),

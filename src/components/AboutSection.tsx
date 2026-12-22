@@ -1,3 +1,5 @@
+import { LinkedInIcon } from "./Icons";
+
 const TECNICAS = [
   {
     nombre: "Croché",
@@ -71,17 +73,41 @@ export function AboutSection() {
               alegría, identidad y dedicación.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-hairline">
-              <div>
-                <h3 className="text-xl text-chestnut">Sofía</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-y border-hairline">
+              <div className="flex flex-col">
+                <h3 className="text-xl text-chestnut">Sofía Ojeda</h3>
                 <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
                   Hija · Fundadora y creadora artesanal
                 </p>
+                <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
+                  Ingeniera ambiental de la Universidad de Bogotá Jorge Tadeo
+                  Lozano, vinculada a proyectos de cartografía colaborativa,
+                  análisis espacial y monitoreo ambiental (OpenStreetMap
+                  Colombia / AC3). Esa conexión con la naturaleza y el
+                  territorio también inspira cada pieza del taller.
+                </p>
+                <a
+                  href="https://www.linkedin.com/in/chofojeda/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-olive hover:text-olive-dark underline underline-offset-4 self-start transition-colors"
+                >
+                  <LinkedInIcon className="w-3.5 h-3.5" />
+                  LinkedIn · chofojeda
+                </a>
               </div>
-              <div>
+              <div className="flex flex-col">
                 <h3 className="text-xl text-chestnut">Elsa</h3>
                 <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
                   Mamá · Co-fundadora y maestra tejedora
+                </p>
+                <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
+                  Contadora de la Universidad Antonio Nariño, profesionalmente trabaja
+                  en el Consejo Superior de la Judicatura — Dirección
+                  Ejecutiva de Administración Judicial. En el taller es la
+                  maestra tejedora detrás de las prendas en croché y lana
+                  hipoalergénica, aportando oficio, dedicación y cuidado en cada
+                  puntada.
                 </p>
               </div>
             </div>

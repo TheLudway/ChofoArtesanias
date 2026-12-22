@@ -3,6 +3,28 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+      PORT: "3000"
+      WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-573197386632}"
+      WHATSAPP_SECONDARY_NUMBER: "${WHATSAPP_SECONDARY_NUMBER:-573124557099}"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./bunfig.toml:/app/bunfig.toml:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./bun-env.d.ts:/app/bun-env.d.ts:ro
+    restart: unless-stopped
+
+  web-prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
     ports:
       - "${PORT:-3000}:3000"
     environment:
@@ -10,6 +32,8 @@ services:
       PORT: "3000"
       WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-573197386632}"
       WHATSAPP_SECONDARY_NUMBER: "${WHATSAPP_SECONDARY_NUMBER:-573124557099}"
+    volumes:
+      - ./public:/app/public:ro
     restart: unless-stopped
 
   # Future v2 extension (see docs/adr/0002-static-catalog-behind-repository-boundary.md):

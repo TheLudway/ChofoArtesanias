@@ -124,6 +124,27 @@ export function InstagramIcon({ className = "w-4 h-4" }: IconProps) {
   );
 }
 
+export function LinkedInIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 11v5" />
+      <path d="M8 8v.01" />
+      <path d="M12 16v-5" />
+      <path d="M16 16v-3a2 2 0 0 0-4 0" />
+    </svg>
+  );
+}
+
 export function DownloadIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
