@@ -31,6 +31,7 @@ export function AboutSection() {
                   src="/images/nosotras-juntas.webp"
                   alt="Elsa (mamá) y Sofía (hija), creadoras de ChofoArtesanías"
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
                 />
               </div>
@@ -45,6 +46,7 @@ export function AboutSection() {
                   src="/images/sofia-tejiendo.webp"
                   alt="Sofía trabajando en una pieza artesanal"
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
                 />
               </div>
@@ -58,9 +60,9 @@ export function AboutSection() {
             <p className="text-xs uppercase tracking-[0.18em] text-olive mb-2">
               Conócenos · Nuestras manos
             </p>
-            <h2 className="text-3xl sm:text-4xl text-ink mb-4">
+            <h1 className="text-3xl sm:text-5xl text-ink mb-4">
               Quiénes somos
-            </h2>
+            </h1>
             <p className="text-[15px] leading-relaxed text-ink-muted mb-3">
               Somos un emprendimiento de mamá e hija que nació del amor por
               crear y hacer realidad nuestras ideas. En ChofoArtesanías nos
@@ -76,7 +78,7 @@ export function AboutSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-y border-hairline">
               <div className="flex flex-col">
-                <h3 className="text-xl text-chestnut">Sofía Ojeda</h3>
+                <h2 className="text-xl text-chestnut">Sofía Ojeda</h2>
                 <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
                   Hija · Fundadora y creadora artesanal
                 </p>
@@ -98,7 +100,7 @@ export function AboutSection() {
                 </a>
               </div>
               <div className="flex flex-col">
-                <h3 className="text-xl text-chestnut">Elsa</h3>
+                <h2 className="text-xl text-chestnut">Elsa</h2>
                 <p className="text-xs uppercase tracking-[0.12em] text-ink-muted mt-0.5">
                   Mamá · Co-fundadora y maestra tejedora
                 </p>

@@ -18,7 +18,7 @@ export function Hero({ whatsappNumber }: HeroProps) {
       className="border-b border-hairline bg-canvas"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-6 flex flex-col items-start animate-fade-up">
+        <div className="lg:col-span-6 flex flex-col items-start">
           <img
             src="/images/logo.webp"
             alt="ChofoArtesanías — Detalles que nacen del corazón"
@@ -58,15 +58,13 @@ export function Hero({ whatsappNumber }: HeroProps) {
           </div>
         </div>
 
-        <div
-          className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 animate-fade-up"
-          style={{ animationDelay: "100ms" }}
-        >
+        <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4">
           <div className="col-span-7 border border-hairline bg-paper p-2">
             <div className="aspect-[3/4] overflow-hidden bg-linen">
               <img
                 src="/images/gorro-nutria-1.webp"
                 alt="Gorro tejido a rayas verdes con aplique artesanal de nutria navideña"
+                fetchPriority="high"
                 className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
               />
             </div>

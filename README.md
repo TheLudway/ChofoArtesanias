@@ -27,8 +27,10 @@ Copia `.env.example` a `.env` si deseas personalizar la configuración:
 | Variable | Por defecto | Descripción |
 | --- | --- | --- |
 | `PORT` | `3000` | Puerto HTTP del servidor |
+| `SITE_URL` | `https://chofoartesanias.page` | Dominio canónico usado en canonical, sitemap, OG y `llms.txt` |
 | `WHATSAPP_NUMBER` | `573197386632` | Número principal para botones de pedido |
 | `WHATSAPP_SECONDARY_NUMBER` | `573124557099` | Número secundario en la sección de contacto |
+| `GOOGLE_SITE_VERIFICATION` | *(vacío)* | Token opcional de Google Search Console |
 
 ## Despliegue con Docker
 
@@ -48,7 +50,7 @@ Solo necesitas `--build` cuando cambies dependencias (`package.json` / `bun.lock
 docker compose --profile prod up -d --build
 ```
 
-El contenedor expone `GET /health`, `GET /api/config` y `GET /api/catalog`, sirviendo además las imágenes optimizadas desde `public/images/` y el catálogo descargable en `/catalogo.pdf`.
+El contenedor expone renderizado SSR por ruta (incluyendo `/catalogo/<slug>-<hash>` y `404` real), `GET /health`, `GET /api/config`, `GET /api/catalog`, `/robots.txt`, `/sitemap.xml`, `/llms.txt` y `/llms-full.txt`, además de las imágenes optimizadas desde `public/images/` y el catálogo descargable en `/catalogo.pdf` (`X-Robots-Tag: noindex, nofollow`).
 
 ## Preparación de imágenes (`media/` → `public/`)
 
@@ -65,3 +67,4 @@ Requiere Python 3 con Pillow y `pdfimages` (poppler).
 - `GLOSSARY.md` — Vocabulario canónico del dominio.
 - `docs/adr/0001-whatsapp-assisted-ordering.md` — Pedidos asistidos por WhatsApp.
 - `docs/adr/0002-static-catalog-behind-repository-boundary.md` — Frontera `CatalogRepository` y migración futura a un servicio auxiliar en Python.
+- `docs/adr/0003-bun-ssr-for-seo-and-ai-search.md` — Renderizado SSR nativo con Bun y React 19 para SEO y búsqueda con IA.

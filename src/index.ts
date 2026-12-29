@@ -1,7 +1,7 @@
 import { serve } from "bun";
 import path from "node:path";
 import index from "./index.html";
-import { createApiRoutes, servePublicFile } from "./server/routes";
+import { createServerRoutes, servePublicFile } from "./server/routes";
 
 const publicDir = path.join(process.cwd(), "public");
 const port = Number(process.env.PORT ?? 3000);
@@ -10,7 +10,7 @@ const server = serve({
   hostname: "0.0.0.0",
   port,
   routes: {
-    ...createApiRoutes(),
+    ...createServerRoutes(),
 
     "/catalogo.pdf": {
       GET() {
@@ -18,6 +18,7 @@ const server = serve({
           publicDir,
           "catalogo.pdf",
           "public, max-age=3600",
+          { "X-Robots-Tag": "noindex, nofollow" },
         );
       },
     },

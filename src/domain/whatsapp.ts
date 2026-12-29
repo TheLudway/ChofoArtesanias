@@ -1,10 +1,24 @@
-import type { BolsaItem } from "./types";
+import type { BolsaItem, Producto } from "./types";
 
 export function formatCop(amount: number, includeCurrency = true): string {
   const formatted = new Intl.NumberFormat("es-CO", {
     maximumFractionDigits: 0,
   }).format(Math.round(amount));
   return includeCurrency ? `$${formatted} COP` : `$${formatted}`;
+}
+
+export function formatProductoBasePrice(
+  producto: Pick<Producto, "precioCop" | "variantes">,
+  includeCurrency = false,
+): string {
+  if (producto.variantes && producto.variantes.length > 0) {
+    const minPrice = Math.min(...producto.variantes.map((v) => v.precioCop));
+    return `Desde ${formatCop(minPrice, includeCurrency)}`;
+  }
+  if (producto.precioCop !== null) {
+    return formatCop(producto.precioCop, includeCurrency);
+  }
+  return "Por cotizar";
 }
 
 export function sanitizeWhatsappNumber(raw: string): string {

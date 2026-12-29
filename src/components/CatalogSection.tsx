@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { buildProductPath } from "../domain/router";
 import type {
   CatalogData,
   CategoriaId,
@@ -6,14 +7,14 @@ import type {
   DisenoPorEncargo,
   Producto,
 } from "../domain/types";
-import { formatCop } from "../domain/whatsapp";
+import { formatCop, formatProductoBasePrice } from "../domain/whatsapp";
+import { Link } from "../router";
 import { PlusIcon } from "./Icons";
 
 interface CatalogSectionProps {
   catalog: CatalogData;
   initialCategoria?: CategoriaFilter;
   initialColeccion?: ColeccionFilter;
-  onSelectProduct: (producto: Producto) => void;
   onQuickAddProduct: (producto: Producto) => void;
   onAddDisenoEncargo: (diseno: DisenoPorEncargo) => void;
 }
@@ -25,12 +26,12 @@ export function CatalogSection({
   catalog,
   initialCategoria = "todas",
   initialColeccion = "todas",
-  onSelectProduct,
   onQuickAddProduct,
   onAddDisenoEncargo,
 }: CatalogSectionProps) {
   const [categoria, setCategoria] = useState<CategoriaFilter>(initialCategoria);
   const [coleccion, setColeccion] = useState<ColeccionFilter>(initialColeccion);
+  const [hasFiltered, setHasFiltered] = useState(false);
 
   const availableColecciones = useMemo(() => {
     const ids = new Set<ColeccionId>();
@@ -86,26 +87,17 @@ export function CatalogSection({
   const coleccionNombre = (id?: ColeccionId) =>
     id ? (catalog.colecciones.find((c) => c.id === id)?.nombre ?? id) : null;
 
-  function renderPrecio(producto: Producto): string {
-    if (producto.variantes && producto.variantes.length > 0) {
-      const minPrice = Math.min(...producto.variantes.map((v) => v.precioCop));
-      return `Desde ${formatCop(minPrice, false)}`;
-    }
-    if (producto.precioCop !== null) {
-      return formatCop(producto.precioCop, false);
-    }
-    return "Por cotizar";
-  }
-
   return (
     <section id="catalogo" className="border-b border-hairline bg-canvas">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-hairline">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-olive mb-2">
-              Nuestros Productos · Croché
+              Nuestros Productos · Croché hecho a mano
             </p>
-            <h2 className="text-3xl sm:text-4xl text-ink">Catálogo</h2>
+            <h1 className="text-3xl sm:text-5xl text-ink">
+              Catálogo artesanal
+            </h1>
           </div>
           <p className="text-sm sm:text-[15px] text-ink-muted max-w-md leading-relaxed">
             Los precios publicados corresponden al diseño base. Todos los
@@ -125,6 +117,7 @@ export function CatalogSection({
             role="tab"
             aria-selected={categoria === "todas"}
             onClick={() => {
+              setHasFiltered(true);
               setCategoria("todas");
               setColeccion("todas");
             }}
@@ -143,6 +136,7 @@ export function CatalogSection({
               role="tab"
               aria-selected={categoria === cat.id}
               onClick={() => {
+                setHasFiltered(true);
                 setCategoria(cat.id);
                 setColeccion("todas");
               }}
@@ -168,7 +162,10 @@ export function CatalogSection({
             </span>
             <button
               type="button"
-              onClick={() => setColeccion("todas")}
+              onClick={() => {
+                setHasFiltered(true);
+                setColeccion("todas");
+              }}
               className={`text-sm pb-0.5 border-b transition-colors cursor-pointer ${
                 effectiveColeccion === "todas"
                   ? "text-chestnut border-chestnut font-medium"
@@ -181,7 +178,10 @@ export function CatalogSection({
               <button
                 key={col.id}
                 type="button"
-                onClick={() => setColeccion(col.id)}
+                onClick={() => {
+                  setHasFiltered(true);
+                  setColeccion(col.id);
+                }}
                 className={`text-sm pb-0.5 border-b transition-colors cursor-pointer ${
                   effectiveColeccion === col.id
                     ? "text-chestnut border-chestnut font-medium"
@@ -198,32 +198,33 @@ export function CatalogSection({
         {filteredProductos.length > 0 && (
           <div
             key={`${categoria}-${effectiveColeccion}`}
-            className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-page-enter"
+            className={`mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ${hasFiltered ? "animate-page-enter" : ""}`}
           >
             {filteredProductos.map((producto) => {
               const colLabel = coleccionNombre(producto.coleccion);
               const hasVariants =
                 producto.variantes && producto.variantes.length > 0;
+              const productPath = buildProductPath(producto);
               return (
                 <article
                   key={producto.id}
                   className="bg-paper border border-hairline hover:-translate-y-0.5 hover:border-hairline-strong transition-all duration-300 flex flex-col"
                 >
-                  <button
-                    type="button"
-                    onClick={() => onSelectProduct(producto)}
-                    className="block text-left w-full group cursor-pointer"
+                  <Link
+                    to={productPath}
+                    className="block text-left w-full group"
                     aria-label={`Ver detalles de ${producto.nombre}`}
                   >
                     <div className="aspect-[4/4.3] overflow-hidden bg-linen border-b border-hairline">
                       <img
                         src={producto.imagenes[0]}
-                        alt={producto.nombre}
+                        alt={`${producto.nombre} — ${categoriaNombre(producto.categoria)} en ${producto.tecnica}`}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                  </button>
+                  </Link>
 
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted mb-1.5">
@@ -231,15 +232,11 @@ export function CatalogSection({
                       {colLabel && <span>{colLabel}</span>}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(producto)}
-                      className="text-left cursor-pointer"
-                    >
-                      <h3 className="text-[23px] leading-snug text-ink hover:text-chestnut transition-colors">
+                    <Link to={productPath} className="text-left">
+                      <h2 className="text-[23px] leading-snug text-ink hover:text-chestnut transition-colors">
                         {producto.nombre}
-                      </h3>
-                    </button>
+                      </h2>
+                    </Link>
 
                     <p className="mt-2 text-sm text-ink-muted leading-relaxed line-clamp-2 flex-1">
                       {producto.descripcion}
@@ -248,7 +245,7 @@ export function CatalogSection({
                     <div className="mt-5 pt-4 border-t border-hairline flex items-center justify-between gap-3">
                       <div>
                         <p className="text-[15px] font-medium text-ink tabular-nums">
-                          {renderPrecio(producto)}
+                          {formatProductoBasePrice(producto)}
                         </p>
                         {hasVariants && (
                           <p className="text-[11px] text-ink-muted">
@@ -258,13 +255,12 @@ export function CatalogSection({
                       </div>
 
                       {hasVariants ? (
-                        <button
-                          type="button"
-                          onClick={() => onSelectProduct(producto)}
-                          className="px-3.5 py-2 border border-hairline-strong text-xs font-medium text-ink hover:bg-linen transition-colors cursor-pointer"
+                        <Link
+                          to={productPath}
+                          className="px-3.5 py-2 border border-hairline-strong text-xs font-medium text-ink hover:bg-linen transition-colors"
                         >
                           Elegir talla
-                        </button>
+                        </Link>
                       ) : (
                         <button
                           type="button"
@@ -290,9 +286,9 @@ export function CatalogSection({
               <p className="text-xs uppercase tracking-[0.18em] text-olive mb-1.5">
                 Aretes tejidos adicionales
               </p>
-              <h3 className="text-2xl sm:text-3xl text-ink">
+              <h2 className="text-2xl sm:text-3xl text-ink">
                 Más diseños por encargo
-              </h3>
+              </h2>
               <p className="mt-1.5 text-sm text-ink-muted max-w-xl">
                 Estos diseños también hacen parte de nuestro catálogo. Agrégalos
                 a tu Bolsa de Pedido y te compartimos fotos de referencia y
@@ -304,7 +300,7 @@ export function CatalogSection({
               {groupedDisenos.map(({ coleccion: col, items }) => (
                 <div key={col.id}>
                   <div className="pb-2 border-b border-hairline-strong flex items-baseline justify-between gap-2">
-                    <h4 className="text-xl text-chestnut">{col.nombre}</h4>
+                    <h3 className="text-xl text-chestnut">{col.nombre}</h3>
                     <span className="text-xs text-ink-muted italic">
                       {col.lema}
                     </span>

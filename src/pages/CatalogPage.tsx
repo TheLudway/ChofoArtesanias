@@ -11,14 +11,12 @@ import { useRouter } from "../router";
 
 interface CatalogPageProps {
   catalog: CatalogData;
-  onSelectProduct: (producto: Producto) => void;
   onQuickAddProduct: (producto: Producto) => void;
   onAddDisenoEncargo: (diseno: DisenoPorEncargo) => void;
 }
 
 export function CatalogPage({
   catalog,
-  onSelectProduct,
   onQuickAddProduct,
   onAddDisenoEncargo,
 }: CatalogPageProps) {
@@ -48,7 +46,6 @@ export function CatalogPage({
       catalog={catalog}
       initialCategoria={initialCategoria}
       initialColeccion={initialColeccion}
-      onSelectProduct={onSelectProduct}
       onQuickAddProduct={onQuickAddProduct}
       onAddDisenoEncargo={onAddDisenoEncargo}
     />

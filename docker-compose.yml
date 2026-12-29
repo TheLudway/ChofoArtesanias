@@ -10,8 +10,10 @@ services:
     environment:
       NODE_ENV: development
       PORT: "3000"
+      SITE_URL: "${SITE_URL:-https://chofoartesanias.page}"
       WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-573197386632}"
       WHATSAPP_SECONDARY_NUMBER: "${WHATSAPP_SECONDARY_NUMBER:-573124557099}"
+      GOOGLE_SITE_VERIFICATION: "${GOOGLE_SITE_VERIFICATION:-}"
     volumes:
       - ./src:/app/src
       - ./public:/app/public
@@ -31,8 +33,10 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
+      SITE_URL: "${SITE_URL:-https://chofoartesanias.page}"
       WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-573197386632}"
       WHATSAPP_SECONDARY_NUMBER: "${WHATSAPP_SECONDARY_NUMBER:-573124557099}"
+      GOOGLE_SITE_VERIFICATION: "${GOOGLE_SITE_VERIFICATION:-}"
     volumes:
       - ./public:/app/public:ro
     restart: unless-stopped

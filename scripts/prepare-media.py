@@ -10,19 +10,39 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA_DIR = ROOT / "media"
 PUBLIC_DIR = ROOT / "public"
 IMAGES_DIR = PUBLIC_DIR / "images"
+OG_DIR = IMAGES_DIR / "og"
 
 PDF_PATH = MEDIA_DIR / "Catálogo_20261221_205645_0000.pdf"
 LOGO_PATH = MEDIA_DIR / "Logo de Chofo Artesanías_20261221_204440_0000.png"
 
+CANVAS_BG = (248, 244, 227)  # #F8F4E3
 WARM_LINEN_BG = (239, 234, 215)  # #EFEAD7
+HAIRLINE = (223, 215, 193)  # #DFD7C1
+OLIVE_ACCENT = (78, 94, 42)  # #4E5E2A
+PAPER_BG = (252, 251, 245)  # #FCFBF5
 MAX_SIDE = 1200
 WEBP_QUALITY = 82
+
+PRODUCT_OG_MAP: list[tuple[str, str]] = [
+    ("aretes-papa-noel-0daa4369", "aretes-papa-noel.webp"),
+    ("aretes-gorro-navideno-468f501b", "aretes-gorro-navideno.webp"),
+    ("aretes-muneco-nieve-b833ae95", "aretes-muneco-nieve.webp"),
+    ("aretes-margarita-2e5c4f03", "aretes-margarita.webp"),
+    ("aretes-monstera-f7aaba36", "aretes-monstera.webp"),
+    ("aretes-colgantes-flor-7271914d", "aretes-colgantes-flor.webp"),
+    ("gorro-nutria-navideno-84a02d41", "gorro-nutria-1.webp"),
+    ("gorro-zigzag-borde-rojo-c844444d", "gorro-borde-rojo-1.webp"),
+    ("gorro-zigzag-borde-verde-e065eb73", "gorro-borde-verde.webp"),
+    ("gorro-franjas-crema-42d7c863", "gorro-franjas-crema.webp"),
+    ("gorro-pompon-navideno-524af66d", "gorro-pompon-navideno.webp"),
+    ("bufanda-tejida-encargo-3564dd5e", "bufanda-pastel-1.webp"),
+]
 
 
 def save_webp(img: Image.Image, dest: Path, max_side: int = MAX_SIDE, quality: int = WEBP_QUALITY) -> None:
@@ -150,6 +170,81 @@ def prepare_logo_and_favicon() -> None:
         print(f"  wrote {src_fav.relative_to(ROOT)} (128x128)")
 
 
+def fit_cover(im: Image.Image, width: int, height: int) -> Image.Image:
+    return ImageOps.fit(im.convert("RGB"), (width, height), method=Image.Resampling.LANCZOS)
+
+
+def prepare_og_images() -> None:
+    print("Preparing 1200x630 Open Graph social previews...")
+    OG_DIR.mkdir(parents=True, exist_ok=True)
+    with Image.open(IMAGES_DIR / "logo.webp") as raw_logo:
+        logo_rgb = raw_logo.convert("RGB")
+
+    # 1. Site-wide og-cover.png (1200x630): left brand logo, right 2-photo craft collage
+    cover = Image.new("RGB", (1200, 630), CANVAS_BG)
+    draw = ImageDraw.Draw(cover)
+    draw.rectangle([0, 0, 1200, 10], fill=OLIVE_ACCENT)
+    draw.rectangle([0, 620, 1200, 630], fill=OLIVE_ACCENT)
+
+    logo_for_cover = ImageOps.contain(logo_rgb, (500, 440), method=Image.Resampling.LANCZOS)
+    cover.paste(
+        logo_for_cover,
+        ((620 - logo_for_cover.size[0]) // 2, (630 - logo_for_cover.size[1]) // 2),
+    )
+
+    # Vertical hairline divider
+    draw.line([(624, 52), (624, 578)], fill=HAIRLINE, width=2)
+
+    # Right craft showcase frames (gorro nutria + monstera earrings)
+    with Image.open(IMAGES_DIR / "gorro-nutria-1.webp") as g_im:
+        left_photo = fit_cover(g_im, 250, 490)
+    with Image.open(IMAGES_DIR / "aretes-monstera.webp") as m_im:
+        top_right = fit_cover(m_im, 232, 235)
+    with Image.open(IMAGES_DIR / "bufanda-pastel-1.webp") as b_im:
+        bot_right = fit_cover(b_im, 232, 235)
+
+    for box, photo in [
+        ((654, 62, 920, 568), left_photo),
+        ((936, 62, 1184, 313), top_right),
+        ((936, 329, 1184, 568), bot_right),
+    ]:
+        draw.rectangle(box, fill=PAPER_BG, outline=HAIRLINE, width=2)
+        px = box[0] + 8
+        py = box[1] + 8
+        pw = box[2] - box[0] - 16
+        ph = box[3] - box[1] - 16
+        resized = fit_cover(photo, pw, ph)
+        cover.paste(resized, (px, py))
+
+    cover_path = IMAGES_DIR / "og-cover.png"
+    cover.save(cover_path, "PNG", optimize=True)
+    print(f"  wrote {cover_path.relative_to(ROOT)} (1200x630, {cover_path.stat().st_size / 1024:.1f} KB)")
+
+    # 2. Per-product 1200x630 JPG social previews
+    logo_for_prod = ImageOps.contain(logo_rgb, (430, 380), method=Image.Resampling.LANCZOS)
+    for slug, img_name in PRODUCT_OG_MAP:
+        card = Image.new("RGB", (1200, 630), CANVAS_BG)
+        cdraw = ImageDraw.Draw(card)
+        cdraw.rectangle([0, 0, 1200, 10], fill=OLIVE_ACCENT)
+        cdraw.rectangle([0, 620, 1200, 630], fill=OLIVE_ACCENT)
+
+        # Left framed product image
+        frame = (48, 46, 632, 584)
+        cdraw.rectangle(frame, fill=PAPER_BG, outline=HAIRLINE, width=2)
+        with Image.open(IMAGES_DIR / img_name) as prod_im:
+            cropped = fit_cover(prod_im, frame[2] - frame[0] - 20, frame[3] - frame[1] - 20)
+            card.paste(cropped, (frame[0] + 10, frame[1] + 10))
+
+        # Right brand logo
+        lx = 660 + (500 - logo_for_prod.size[0]) // 2
+        ly = (630 - logo_for_prod.size[1]) // 2
+        card.paste(logo_for_prod, (lx, ly))
+
+        dest = OG_DIR / f"{slug}.jpg"
+        card.save(dest, "JPEG", quality=86, optimize=True, progressive=True)
+        print(f"  wrote {dest.relative_to(ROOT)} (1200x630, {dest.stat().st_size / 1024:.1f} KB)")
+
+
 def main() -> None:
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -186,6 +281,8 @@ def main() -> None:
     process_media_photo("IMG-20260815-WA0037.jpg", "bufanda-pastel-2.webp")
     process_media_photo("IMG-20260815-WA0027.jpg", "bufanda-pastel-3.webp")
     process_media_photo("IMG-20260815-WA0040.jpg", "bufanda-pastel-4.webp")
+
+    prepare_og_images()
 
     print("Done.")
 

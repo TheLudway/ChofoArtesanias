@@ -1,33 +1,18 @@
 import { Hero } from "../components/Hero";
 import { InstagramCatalogStrip } from "../components/InstagramCatalogStrip";
 import { Reveal } from "../components/Reveal";
-import type { AppConfig, CatalogData, Producto } from "../domain/types";
-import { formatCop } from "../domain/whatsapp";
+import { buildProductPath } from "../domain/router";
+import type { AppConfig, CatalogData } from "../domain/types";
+import { formatProductoBasePrice } from "../domain/whatsapp";
 import { Link } from "../router";
 
 interface HomePageProps {
   catalog: CatalogData;
   config: AppConfig;
-  onSelectProduct: (producto: Producto) => void;
 }
 
-export function HomePage({
-  catalog,
-  config,
-  onSelectProduct,
-}: HomePageProps) {
+export function HomePage({ catalog, config }: HomePageProps) {
   const destacados = catalog.productos.filter((p) => p.destacado).slice(0, 3);
-
-  function renderPrecio(producto: Producto): string {
-    if (producto.variantes && producto.variantes.length > 0) {
-      const minPrice = Math.min(...producto.variantes.map((v) => v.precioCop));
-      return `Desde ${formatCop(minPrice, false)}`;
-    }
-    if (producto.precioCop !== null) {
-      return formatCop(producto.precioCop, false);
-    }
-    return "Por cotizar";
-  }
 
   return (
     <>
@@ -54,53 +39,51 @@ export function HomePage({
           </div>
 
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {destacados.map((producto, idx) => (
-              <Reveal key={producto.id} delayMs={idx * 60} className="h-full">
-                <article className="h-full bg-canvas border border-hairline hover:-translate-y-0.5 hover:border-hairline-strong transition-all duration-300 flex flex-col">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProduct(producto)}
-                    className="block w-full text-left group cursor-pointer"
-                    aria-label={`Ver detalles de ${producto.nombre}`}
-                  >
-                    <div className="aspect-[4/4.2] overflow-hidden bg-linen border-b border-hairline">
-                      <img
-                        src={producto.imagenes[0]}
-                        alt={producto.nombre}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </button>
-                  <div className="p-5 flex flex-col flex-1">
-                    <p className="text-xs text-ink-muted mb-1">
-                      {producto.tecnica}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(producto)}
-                      className="text-left cursor-pointer"
+            {destacados.map((producto, idx) => {
+              const productPath = buildProductPath(producto);
+              return (
+                <Reveal key={producto.id} delayMs={idx * 60} className="h-full">
+                  <article className="h-full bg-canvas border border-hairline hover:-translate-y-0.5 hover:border-hairline-strong transition-all duration-300 flex flex-col">
+                    <Link
+                      to={productPath}
+                      className="block w-full text-left group"
+                      aria-label={`Ver detalles de ${producto.nombre}`}
                     >
-                      <h3 className="text-2xl text-ink hover:text-chestnut transition-colors">
-                        {producto.nombre}
-                      </h3>
-                    </button>
-                    <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-ink tabular-nums">
-                        {renderPrecio(producto)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onSelectProduct(producto)}
-                        className="text-xs font-medium text-olive hover:text-olive-dark underline underline-offset-4 cursor-pointer"
-                      >
-                        Ver detalle
-                      </button>
+                      <div className="aspect-[4/4.2] overflow-hidden bg-linen border-b border-hairline">
+                        <img
+                          src={producto.imagenes[0]}
+                          alt={`${producto.nombre} — hecho a mano en ${producto.tecnica} por ChofoArtesanías`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </Link>
+                    <div className="p-5 flex flex-col flex-1">
+                      <p className="text-xs text-ink-muted mb-1">
+                        {producto.tecnica}
+                      </p>
+                      <Link to={productPath} className="text-left">
+                        <h3 className="text-2xl text-ink hover:text-chestnut transition-colors">
+                          {producto.nombre}
+                        </h3>
+                      </Link>
+                      <div className="mt-auto pt-4 flex items-center justify-between gap-2">
+                        <span className="text-sm font-medium text-ink tabular-nums">
+                          {formatProductoBasePrice(producto)}
+                        </span>
+                        <Link
+                          to={productPath}
+                          className="text-xs font-medium text-olive hover:text-olive-dark underline underline-offset-4"
+                        >
+                          Ver detalle
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
 
           <div className="mt-10 flex justify-center">
@@ -166,7 +149,10 @@ export function HomePage({
           </Reveal>
         </div>
 
-        <Reveal delayMs={60} className="max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
+        <Reveal
+          delayMs={60}
+          className="max-w-6xl mx-auto px-5 sm:px-8 pb-16 sm:pb-20"
+        >
           <div className="border border-hairline bg-linen px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-ink-muted leading-relaxed">
               <strong className="text-ink font-medium">

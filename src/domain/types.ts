@@ -35,6 +35,7 @@ export interface Variante {
 
 export interface Producto {
   id: string;
+  slug: string;
   nombre: string;
   categoria: CategoriaId;
   coleccion?: ColeccionId;
@@ -44,6 +45,7 @@ export interface Producto {
   precioCop: number | null;
   variantes?: Variante[];
   imagenes: string[];
+  ogImage: string;
   personalizable: boolean;
   destacado?: boolean;
 }
@@ -74,10 +76,12 @@ export interface CatalogData {
 }
 
 export interface AppConfig {
+  siteUrl: string;
   whatsappNumber: string;
   whatsappSecondaryNumber: string;
   instagramHandle: string;
   catalogPdfUrl: string;
+  googleSiteVerification?: string;
 }
 
 export interface BolsaItem {

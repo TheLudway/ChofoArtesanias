@@ -33,9 +33,9 @@ export function CustomCreationsSection({
               <p className="text-xs uppercase tracking-[0.18em] text-olive mb-2">
                 Sobre medida
               </p>
-              <h2 className="text-3xl sm:text-4xl text-ink mb-4">
+              <h1 className="text-3xl sm:text-5xl text-ink mb-4">
                 Creaciones Personalizadas
-              </h2>
+              </h1>
               <p className="text-[15px] leading-relaxed text-ink-muted mb-4">
                 ¿Tienes una idea en mente? Cuéntanos los colores, el tamaño o el
                 personaje que imaginas. Nos encanta convertir ideas cotidianas en
@@ -102,6 +102,7 @@ export function CustomCreationsSection({
                       src={item.imagenes[0]}
                       alt={item.titulo}
                       loading="lazy"
+                      decoding="async"
                       className={`w-full h-full transition-transform duration-500 ease-out hover:scale-[1.02] ${
                         idx < 2 ? "object-contain p-3" : "object-cover"
                       }`}
@@ -111,7 +112,7 @@ export function CustomCreationsSection({
                     <p className="text-xs uppercase tracking-[0.14em] text-olive mb-1">
                       {item.tecnica}
                     </p>
-                    <h3 className="text-xl text-ink">{item.titulo}</h3>
+                    <h2 className="text-xl text-ink">{item.titulo}</h2>
                     <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
                       {item.descripcion}
                     </p>

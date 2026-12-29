@@ -9,24 +9,43 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { getRouteTitle, normalizePath } from "./domain/router";
+import { normalizePath } from "./domain/router";
 
 interface RouterContextValue {
   pathname: string;
   search: string;
+  hasNavigated: boolean;
   navigate: (to: string) => void;
 }
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
-export function RouterProvider({ children }: { children: ReactNode }) {
+interface RouterProviderProps {
+  children: ReactNode;
+  initialPath?: string;
+  initialSearch?: string;
+}
+
+export function RouterProvider({
+  children,
+  initialPath,
+  initialSearch,
+}: RouterProviderProps) {
   const [locationState, setLocationState] = useState(() => ({
-    pathname: normalizePath(window.location.pathname),
-    search: window.location.search,
+    pathname: normalizePath(
+      initialPath ??
+        (typeof window !== "undefined" ? window.location.pathname : "/"),
+    ),
+    search:
+      initialSearch ??
+      (typeof window !== "undefined" ? window.location.search : ""),
   }));
+
+  const [hasNavigated, setHasNavigated] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
+      setHasNavigated(true);
       setLocationState({
         pathname: normalizePath(window.location.pathname),
         search: window.location.search,
@@ -37,9 +56,9 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.title = getRouteTitle(locationState.pathname);
+    if (!hasNavigated) return;
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [locationState.pathname]);
+  }, [locationState.pathname, hasNavigated]);
 
   const navigate = useCallback((to: string) => {
     const url = new URL(to, window.location.origin);
@@ -48,7 +67,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const nextHref = `${nextPathname}${nextSearch}${url.hash}`;
 
     if (
-      url.pathname === window.location.pathname &&
+      normalizePath(window.location.pathname) === nextPathname &&
       nextSearch === window.location.search
     ) {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -56,6 +75,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     }
 
     window.history.pushState(null, "", nextHref);
+    setHasNavigated(true);
     setLocationState({ pathname: nextPathname, search: nextSearch });
   }, []);
 
@@ -63,9 +83,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     () => ({
       pathname: locationState.pathname,
       search: locationState.search,
+      hasNavigated,
       navigate,
     }),
-    [locationState.pathname, locationState.search, navigate],
+    [locationState.pathname, locationState.search, hasNavigated, navigate],
   );
 
   return (

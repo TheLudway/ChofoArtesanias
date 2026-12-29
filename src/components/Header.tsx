@@ -8,6 +8,13 @@ interface HeaderProps {
   onOpenBolsa: () => void;
 }
 
+function isNavRouteActive(routePath: string, pathname: string): boolean {
+  return (
+    pathname === routePath ||
+    (routePath === "/catalogo" && pathname.startsWith("/catalogo/"))
+  );
+}
+
 export function Header({ bolsaCount, onOpenBolsa }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useRouter();
@@ -36,7 +43,7 @@ export function Header({ bolsaCount, onOpenBolsa }: HeaderProps) {
           aria-label="Navegación principal"
         >
           {ROUTES.map((route) => {
-            const isActive = pathname === route.path;
+            const isActive = isNavRouteActive(route.path, pathname);
             return (
               <Link
                 key={route.path}
@@ -95,7 +102,7 @@ export function Header({ bolsaCount, onOpenBolsa }: HeaderProps) {
         >
           <div className="max-w-6xl mx-auto px-5 py-4 flex flex-col divide-y divide-hairline">
             {ROUTES.map((route) => {
-              const isActive = pathname === route.path;
+              const isActive = isNavRouteActive(route.path, pathname);
               return (
                 <Link
                   key={route.path}
